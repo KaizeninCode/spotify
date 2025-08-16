@@ -1,0 +1,16 @@
+# Spotify Clone Roadmap
+- [x] Project Structure
+- [x] Theme of Application
+- [x] Assets and Fonts folders (defining in pubspec)
+- [x] Splash Page
+- [x] Get Started Page
+- [x] Choose Mode Page
+- [x] Choose Mode Logic
+- [x] Login/Signup page
+- [x] Login Page
+- [x] Signup Page
+- [x] Firebase Setup
+- [] Auth Domain Layer
+- [] Auth Data Layer
+- [] Service Locator
+- [] Auth Use Cases
