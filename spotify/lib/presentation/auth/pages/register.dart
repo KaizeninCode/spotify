@@ -4,10 +4,18 @@ import 'package:spotify/common/widgets/appbar/appbar.dart';
 import 'package:spotify/common/widgets/button/basic_app_button.dart';
 import 'package:spotify/core/configs/assets/app_vectors.dart';
 import 'package:spotify/core/configs/theme/app_colors.dart';
+import 'package:spotify/data/models/auth/create_user_request.dart';
+import 'package:spotify/domain/usecases/auth/register.dart';
 import 'package:spotify/presentation/auth/pages/login.dart';
+import 'package:spotify/presentation/root/pages/root.dart';
+import 'package:spotify/service_locator.dart';
 
 class RegisterPage extends StatelessWidget {
-  const RegisterPage({super.key});
+  RegisterPage({super.key});
+
+  final TextEditingController fullName = TextEditingController();
+  final TextEditingController email = TextEditingController();
+  final TextEditingController password = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -16,8 +24,8 @@ class RegisterPage extends StatelessWidget {
       appBar: AppBarWidget(
         title: SvgPicture.asset(AppVectors.logo, width: 40, height: 40),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(vertical:32, horizontal: 24),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -31,7 +39,30 @@ class RegisterPage extends StatelessWidget {
             _passwordField(context),
             SizedBox(height: 24),
             BasicAppButton(
-              onPressed: () {},
+              onPressed: () async {
+                var result = await sl<RegisterUseCase>().call(
+                  CreateUserRequest(
+                    fullName: fullName.text.toString(),
+                    email: email.text.toString(),
+                    password: password.text.toString(),
+                  ),
+                );
+                result.fold(
+                  (l) {
+                    var snackbar = SnackBar(content: Text(l));
+                    ScaffoldMessenger.of(context).showSnackBar(snackbar);
+                  },
+                  (r) {
+                    var snackbar = SnackBar(content: Text(r));
+                    ScaffoldMessenger.of(context).showSnackBar(snackbar);
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomePage()),
+                      (route) => false,
+                    );
+                  },
+                );
+              },
               title: 'Create Account',
               height: 60,
             ),
@@ -51,6 +82,7 @@ class RegisterPage extends StatelessWidget {
 
   Widget _fullNameField(BuildContext context) {
     return TextField(
+      controller: fullName,
       decoration: InputDecoration(
         hintText: 'Full Name',
         labelText: 'Full Name',
@@ -60,6 +92,7 @@ class RegisterPage extends StatelessWidget {
 
   Widget _emailField(BuildContext context) {
     return TextField(
+      controller: email,
       decoration: InputDecoration(
         hintText: 'Email',
         labelText: 'Email',
@@ -69,6 +102,7 @@ class RegisterPage extends StatelessWidget {
 
   Widget _passwordField(BuildContext context) {
     return TextField(
+      controller: password,
       decoration: InputDecoration(
         hintText: 'Password',
         labelText: 'Password',
@@ -78,7 +112,7 @@ class RegisterPage extends StatelessWidget {
 
   Widget _loginText(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical:32),
+      padding: const EdgeInsets.symmetric(vertical: 32),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
