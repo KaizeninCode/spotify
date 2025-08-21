@@ -22,10 +22,12 @@ class AuthFirebaseServiceImpl extends AuthFirebaseService {
       // error handling logic
       String message = '';
 
-      if (e.code == 'invalid-credentials') {
+      if (e.code == 'wrong-password') {
         message = 'The password provided is incorrect. Try again.';
-      }  else if (e.code == 'invalid-email') {
+      }  else if (e.code == 'user-not-found') {
         message = 'No user found for that email address. Are you sure you got it right?.';
+      }  else if (e.code == 'invalid-email') {
+        message = 'Invalid email address. Enter a valid email address.';
       } else {
         message = 'An unknown error occurred. Try again later.';
       }

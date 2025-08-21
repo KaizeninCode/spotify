@@ -10,7 +10,10 @@
 - [x] Login Page
 - [x] Signup Page
 - [x] Firebase Setup
-- [] Auth Domain Layer
-- [] Auth Data Layer
-- [] Service Locator
-- [] Auth Use Cases
+- [x] Auth Domain Layer
+- [x] Auth Data Layer
+- [x] Service Locator
+- [x] Auth Use Cases
+- [] Upload Songs to FireStorage
+- [] Upload Song Covers to FireStorage
+- [] Create Cloud FireStore collections (Songs, Users, etc)

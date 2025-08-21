@@ -50,12 +50,12 @@ class LoginPage extends StatelessWidget {
                   (r) {
                     var snackbar = SnackBar(content: Text(r));
                     ScaffoldMessenger.of(context).showSnackBar(snackbar);
+                    Navigator.pushAndRemoveUntil(
+                      context,
+                      MaterialPageRoute(builder: (context) => HomePage()),
+                      (route) => false,
+                    );
                   },
-                );
-                Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute(builder: (context) => HomePage()),
-                  (route) => false,
                 );
               },
               title: 'Log In',
